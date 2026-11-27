@@ -9,7 +9,7 @@
 }
 
 .experience-container {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,21 +17,11 @@
   color: white;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at top left, rgba(87, 215, 255, 0.16), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(20, 184, 255, 0.12), transparent 28%),
-    linear-gradient(180deg, #050b14 0%, var(--bg-dark) 45%, #050b14 100%);
+  background: transparent;
 }
 
 .experience-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 42px 42px;
-  opacity: 0.28;
-  pointer-events: none;
+  content: none;
 }
 
 .experience-card {
@@ -39,11 +29,11 @@
   max-width: 1200px;
   padding: 3rem;
   border-radius: 28px;
-  background: linear-gradient(180deg, rgba(13, 24, 41, 0.88), rgba(7, 15, 26, 0.82));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  box-shadow: none;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -103,7 +93,7 @@
 }
 
 .timeline-content {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+  background: rgba(15, 35, 55, 0.72);
   border-radius: 20px;
   padding: 1.6rem 1.75rem;
   border: 1px solid var(--card-border);

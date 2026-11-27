@@ -77,69 +77,99 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact-section">
-      <motion.h1
+      <motion.div
+        className="contact-heading"
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="contact-title"
       >
-        Let’s Connect & Collaborate 🤝
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-        className="contact-subtitle"
-      >
-        Whether it’s a new project, a collaboration, or just to say hi — I’d love to hear from you!
-      </motion.p>
-
-      {/* Quick Links */}
-      <motion.div className="contact-links">
-        {quickLinks.map((item, i) => (
-          <motion.a
-            key={i}
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-            whileHover={{ scale: 1.15, rotate: 5 }}
-            transition={{ type: "spring", stiffness: 250 }}
-          >
-            <motion.img
-              src={item.img}
-              alt={item.title}
-              className="social-icon"
-              animate={{ y: [0, -6, 0] }}
-              transition={{
-                duration: 3 + i * 0.3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          </motion.a>
-        ))}
+        <span className="contact-eyebrow">GET IN TOUCH</span>
+        <h1 className="contact-title">Let’s build something great</h1>
+        <p className="contact-subtitle">
+          Have a project in mind or just want to say hello? I’d love to hear from you.
+        </p>
       </motion.div>
 
-      {/* Contact Form */}
-      <motion.form
-        onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.9 }}
-        className="contact-form"
-      >
-        <input type="text" name="name" placeholder="Your Name" value={form.name} onChange={handleChange} required />
-        <input type="text" name="contact" placeholder="Your Email or Phone" value={form.contact} onChange={handleChange} required />
-        <input type="text" name="subject" placeholder="Subject" value={form.subject} onChange={handleChange} required />
-        <textarea name="message" placeholder="Your Message..." value={form.message} onChange={handleChange} rows="5" required />
-        <motion.button type="submit" className="contact-btn" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          🚀 Send Message
-        </motion.button>
+      <div className="contact-layout">
+        <motion.aside
+          className="contact-intro"
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.15, duration: 0.65 }}
+        >
+          <div className="contact-availability">
+            <span className="contact-availability__dot" />
+            Open to connecting
+          </div>
+          <h2>Let’s talk about your next idea.</h2>
+          <p>
+            Send a message using the form, or connect with me on your preferred platform.
+            I’ll get back to you as soon as I can.
+          </p>
+          <h3 className="contact-links-title">Find me online</h3>
+          <div className="contact-links">
+            {quickLinks.map((item) => (
+              <a
+                key={item.title}
+                href={item.link}
+                target={item.link.startsWith('mailto:') ? undefined : '_blank'}
+                rel={item.link.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                className="social-link"
+                aria-label={item.title}
+              >
+                <img src={item.img} alt="" className="social-icon" />
+                <span>{item.title}</span>
+              </a>
+            ))}
+          </div>
+        </motion.aside>
 
-        {status && <motion.p initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="contact-status">{status}</motion.p>}
-      </motion.form>
+        <motion.form
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, x: 18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.25, duration: 0.65 }}
+          className="contact-form"
+        >
+          <div className="contact-form__heading">
+            <h2>Send me a message</h2>
+            <p>Share a few details and I’ll get back to you.</p>
+          </div>
+          <div className="contact-form__fields">
+            <label>
+              Your name
+              <input type="text" name="name" placeholder="e.g. Alex Johnson" value={form.name} onChange={handleChange} required />
+            </label>
+            <label>
+              Email or phone
+              <input type="text" name="contact" placeholder="you@example.com" value={form.contact} onChange={handleChange} required />
+            </label>
+            <label className="contact-form__wide">
+              Subject
+              <input type="text" name="subject" placeholder="What would you like to discuss?" value={form.subject} onChange={handleChange} required />
+            </label>
+            <label className="contact-form__wide">
+              Message
+              <textarea name="message" placeholder="Tell me a little about it..." value={form.message} onChange={handleChange} rows="5" required />
+            </label>
+          </div>
+          <motion.button type="submit" className="contact-btn" whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+            Send message <span aria-hidden="true">→</span>
+          </motion.button>
+
+          {status && (
+            <motion.p
+              role="status"
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="contact-status"
+            >
+              {status}
+            </motion.p>
+          )}
+        </motion.form>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { ChevronUp } from 'lucide-react'
 import Navbar from './components/Navbar'
+import ParticleWave from './components/ParticleWave'
 
 import Home from './pages/Home'
 import Projects from './pages/Projects'
@@ -42,7 +43,7 @@ export default function App() {
       themeColor.name = 'theme-color'
       document.head.appendChild(themeColor)
     }
-    themeColor.content = theme === 'light' ? '#f5f7fb' : '#050816'
+    themeColor.content = theme === 'light' ? '#f5f7fb' : '#101b2d'
   }, [theme])
 
   useEffect(() => {
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="app">
+        <ParticleWave />
         <div className="scroll-progress" aria-hidden="true">
           <span style={{ transform: `scaleX(${progress / 100})` }} />
         </div>

@@ -107,7 +107,7 @@ export default function Navbar() {
 
           <div className="brand-copy">
             <h1>Sachin Kumar</h1>
-            <div>Full Stack Dev • Data Analyst</div>
+            <div>Full Stack Developer | Data Analyst</div>
           </div>
         </div>
 

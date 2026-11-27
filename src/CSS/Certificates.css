@@ -9,14 +9,21 @@
 .certs-section {
   padding: 56px 0;
   min-height: auto;
+  background: transparent;
+}
+
+.container.certs-section {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .certs-card {
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  background: transparent;
   border-radius: 24px;
   padding: 28px;
-  border: 1px solid rgba(148, 197, 255, 0.12);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .certs-card h2 {
@@ -47,7 +54,7 @@
 }
 
 .tab.active {
-  background: linear-gradient(135deg, var(--accent), #7c5cff);
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
   color: #04101b;
 }
 
@@ -59,12 +66,14 @@
 }
 
 .cert.card {
-  background: var(--bg-cert);
+  background: rgba(15, 35, 55, 0.72);
   border-radius: 18px;
   padding: 18px;
   color: var(--text-main);
-  border: 1px solid rgba(148, 197, 255, 0.12);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .cert.card img {
@@ -87,7 +96,7 @@
 
 .cert.card .btn {
   margin-top: 12px;
-  background: linear-gradient(135deg, var(--accent), #7c5cff);
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
   border: none;
   color: #04101b;
   border-radius: 999px;
@@ -102,7 +111,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(3, 7, 16, 0.84);
+  background: rgba(16, 27, 45, 0.88);
   display: flex;
   justify-content: center;
   align-items: center;

@@ -1,18 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
 :root {
-  --bg: #050816;
-  --bg-soft: #0b1324;
-  --panel: rgba(9, 16, 31, 0.74);
-  --panel-strong: rgba(11, 20, 38, 0.92);
-  --glass: rgba(255, 255, 255, 0.04);
-  --border: rgba(148, 197, 255, 0.12);
-  --muted: rgba(232, 240, 255, 0.72);
-  --text: #eef4ff;
-  --accent: #5ce1ff;
-  --accent-2: #7c5cff;
-  --accent-3: #26d6a7;
-  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  --bg: #0f1f33;
+  --bg-soft: #163452;
+  --panel: rgba(20, 40, 65, 0.55);
+  --panel-strong: rgba(22, 46, 74, 0.82);
+  --glass: rgba(20, 40, 65, 0.55);
+  --border: rgba(103, 232, 249, 0.18);
+  --muted: #cbd5e1;
+  --text: #f1f5f9;
+  --accent: #22d3ee;
+  --accent-2: #67e8f9;
+  --accent-3: #60a5fa;
+  --shadow: 0 24px 80px rgba(3, 12, 27, 0.28);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -61,10 +61,9 @@ body {
   margin: 0;
   color: var(--text);
   background:
-    radial-gradient(circle at 12% 18%, rgba(92, 225, 255, 0.14), transparent 24%),
-    radial-gradient(circle at 88% 8%, rgba(124, 92, 255, 0.16), transparent 24%),
-    radial-gradient(circle at 78% 82%, rgba(38, 214, 167, 0.1), transparent 22%),
-    linear-gradient(180deg, #040713 0%, var(--bg) 42%, #040713 100%);
+    radial-gradient(ellipse at 18% 12%, rgba(34, 211, 238, 0.09), transparent 38%),
+    radial-gradient(ellipse at 82% 36%, rgba(56, 189, 248, 0.11), transparent 42%),
+    linear-gradient(145deg, #10243a 0%, #132d47 54%, #173b59 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -72,15 +71,46 @@ body {
 }
 
 body::before {
-  content: "";
+  content: none;
+}
+
+.app {
+  position: relative;
+  isolation: isolate;
+  --bg: #101b2d;
+  --bg-soft: #162a46;
+  --panel: rgba(22, 42, 70, 0.74);
+  --panel-strong: rgba(22, 42, 70, 0.92);
+  --glass: rgba(255, 255, 255, 0.06);
+  --border: rgba(148, 197, 255, 0.16);
+  --muted: #cbd5e1;
+  --text: #f1f5f9;
+  --accent: #22d3ee;
+  --accent-2: #67e8f9;
+  --accent-3: #60a5fa;
+}
+
+.particle-wave {
   position: fixed;
   inset: 0;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 85%);
-  opacity: 0.18;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(34, 211, 238, 0.10), transparent 40%),
+    radial-gradient(ellipse at 80% 58%, rgba(56, 189, 248, 0.12), transparent 45%),
+    linear-gradient(145deg, #10243a, #132d47 58%, #173b59);
+}
+
+.particle-wave__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.88;
+}
+
+.particle-wave__canvas--unavailable {
+  display: none;
 }
 
 section {
@@ -91,6 +121,12 @@ section {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.app-main,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 .app-main {
@@ -108,56 +144,12 @@ section {
   position: relative;
   isolation: isolate;
   min-width: 0;
-  padding: 0.4rem 0 0.8rem;
+  padding: 0;
+  background: transparent;
 }
 
 .section-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-top: 1px solid rgba(148, 197, 255, 0.08);
-}
-
-.section-shell--projects::before {
-  background: radial-gradient(circle at 8% 15%, rgba(92, 225, 255, 0.1), transparent 46%),
-    linear-gradient(180deg, rgba(8, 17, 34, 0.54), rgba(5, 10, 20, 0.15));
-}
-
-.section-shell--experience::before {
-  background: radial-gradient(circle at 90% 20%, rgba(124, 92, 255, 0.14), transparent 42%),
-    linear-gradient(180deg, rgba(9, 17, 32, 0.65), rgba(5, 10, 20, 0.2));
-}
-
-.section-shell--gallery::before {
-  background: radial-gradient(circle at 20% 85%, rgba(38, 214, 167, 0.13), transparent 48%),
-    linear-gradient(180deg, rgba(8, 16, 30, 0.52), rgba(4, 9, 18, 0.18));
-}
-
-.section-shell--skills::before {
-  background: radial-gradient(circle at 75% 22%, rgba(92, 225, 255, 0.11), transparent 46%),
-    linear-gradient(180deg, rgba(7, 14, 25, 0.58), rgba(4, 8, 16, 0.2));
-}
-
-.section-shell--certificates::before {
-  background: radial-gradient(circle at 14% 26%, rgba(124, 92, 255, 0.13), transparent 43%),
-    linear-gradient(180deg, rgba(7, 14, 26, 0.6), rgba(4, 9, 18, 0.2));
-}
-
-.section-shell--blog::before {
-  background: radial-gradient(circle at 82% 80%, rgba(92, 225, 255, 0.12), transparent 42%),
-    linear-gradient(180deg, rgba(8, 15, 28, 0.56), rgba(5, 10, 19, 0.18));
-}
-
-.section-shell--resume::before {
-  background: radial-gradient(circle at 18% 20%, rgba(38, 214, 167, 0.1), transparent 46%),
-    linear-gradient(180deg, rgba(7, 13, 24, 0.6), rgba(4, 8, 16, 0.2));
-}
-
-.section-shell--contact::before {
-  background: radial-gradient(circle at 25% 88%, rgba(92, 225, 255, 0.14), transparent 44%),
-    linear-gradient(180deg, rgba(8, 16, 30, 0.6), rgba(4, 8, 16, 0.22));
+  content: none;
 }
 
 .scroll-progress {
@@ -212,8 +204,8 @@ section {
   display: grid;
   place-items: center;
   gap: 0.85rem;
-  background: radial-gradient(circle at 50% 20%, rgba(92, 225, 255, 0.12), transparent 35%),
-    linear-gradient(180deg, rgba(4, 7, 19, 0.96), rgba(5, 10, 20, 0.98));
+  background: radial-gradient(circle at 50% 20%, rgba(34, 211, 238, 0.16), transparent 35%),
+    linear-gradient(180deg, rgba(16, 27, 45, 0.97), rgba(22, 42, 70, 0.98));
 }
 
 .app-loading__logo {
@@ -285,13 +277,13 @@ section {
 
 .card {
   min-width: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  background: rgba(15, 35, 55, 0.72);
   border-radius: 20px;
   padding: 22px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .btn {
@@ -335,10 +327,10 @@ textarea:focus-visible {
 .blog-input,
 .contact-input,
 .info-card {
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  background: rgba(15, 35, 55, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .project-card .ss,
@@ -354,6 +346,63 @@ textarea:focus-visible {
 .info-card:hover,
 .cert:hover {
   transform: translateY(-6px);
+}
+
+.project-card {
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.skill-box {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-circle {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn,
+.contact-btn,
+.resume-download {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card,
+  .cert.card,
+  .timeline-content,
+  .post-card,
+  .education-card,
+  .resume-section,
+  .info-card,
+  .skill-box {
+    transform-origin: center;
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px) perspective(900px) rotateX(0.6deg) rotateY(-0.6deg) scale(1.008);
+  }
+
+  .cert.card:hover,
+  .timeline-content:hover,
+  .post-card:hover,
+  .education-card:hover,
+  .resume-section:hover,
+  .info-card:hover {
+    transform: translateY(-5px) perspective(900px) rotateX(0.45deg) rotateY(-0.45deg);
+    border-color: rgba(103, 232, 249, 0.34);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24), 0 0 22px rgba(34, 211, 238, 0.08);
+  }
+
+  .skill-box:hover {
+    transform: translateY(-4px) perspective(800px) rotateX(0.5deg);
+    border-color: rgba(34, 211, 238, 0.28);
+  }
+
+  .skill-circle:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 24px rgba(34, 211, 238, 0.14);
+  }
 }
 
 .blog-input,
@@ -434,6 +483,16 @@ textarea:focus-visible {
 
   .section-shell {
     padding: 0.2rem 0 0.55rem;
+  }
+
+  .particle-wave__canvas {
+    opacity: 0.68;
+  }
+
+  .project-card,
+  .skill-box,
+  .skill-circle {
+    transform: none !important;
   }
 
   .scroll-top-btn {

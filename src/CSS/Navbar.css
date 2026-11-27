@@ -1,6 +1,6 @@
 :root {
-  --nav-bg: rgba(5, 10, 20, 0.66);
-  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-bg: rgba(16, 27, 45, 0.76);
+  --nav-border: rgba(148, 197, 255, 0.14);
 }
 
 html,
@@ -17,11 +17,11 @@ body {
   align-items: center;
   gap: 1rem;
   padding: 0.95rem 1.4rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent), var(--nav-bg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent), var(--nav-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--nav-border);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 30px rgba(3, 12, 27, 0.14);
 }
 
 .brand {
@@ -128,7 +128,7 @@ body {
   gap: 0.2rem;
   padding: 4.8rem 1rem 1.2rem;
   overflow-y: auto;
-  background: linear-gradient(180deg, rgba(3, 7, 16, 0.96), rgba(5, 10, 20, 0.98));
+  background: linear-gradient(180deg, rgba(16, 27, 45, 0.98), rgba(22, 42, 70, 0.98));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -194,10 +194,14 @@ body {
   .mobile-btn {
     display: inline-grid;
     place-items: center;
+    position: relative;
+    z-index: 2;
+    margin-left: 0.35rem;
   }
 
   .brand {
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   .brand-copy h1 {

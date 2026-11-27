@@ -18,9 +18,9 @@
   top: 12%;
   right: 6%;
   border-radius: 50%;
-  background: #00d9f5;
-  filter: blur(160px);
-  opacity: 0.22;
+  background: #38bdf8;
+  filter: blur(130px);
+  opacity: 0.14;
   pointer-events: none;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #00f5a0, #00d9f5, #7b61ff);
+  background: linear-gradient(90deg, #67e8f9, #22d3ee, #60a5fa);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -139,12 +139,12 @@
 }
 
 .primary-btn {
-  background: linear-gradient(90deg, #00f5a0, #00d9f5);
+  background: linear-gradient(90deg, #67e8f9, #22d3ee);
   color: #04101b;
 }
 
 .secondary-btn {
-  border: 1px solid #00d9f5;
+  border: 1px solid #22d3ee;
   color: white;
   background: rgba(255, 255, 255, 0.035);
 }
