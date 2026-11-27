@@ -55,8 +55,9 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
 }
 
 .project-card {
@@ -86,6 +87,7 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 1rem 1rem 1.1rem;
+  min-width: 0;
 }
 
 .project-title {
@@ -93,6 +95,7 @@
   font-size: 1.05rem;
   color: #fff;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .project-desc {
@@ -100,6 +103,7 @@
   color: rgba(232, 240, 255, 0.72);
   line-height: 1.65;
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .project-tech {
@@ -155,16 +159,61 @@
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .projects-shell {
+    padding: 0.8rem;
+  }
+
+  .project-card {
+    border-radius: 14px;
+  }
+
+  .project-content {
+    gap: 0.55rem;
+    padding: 0.65rem;
+  }
+
+  .project-title {
+    font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+    line-height: 1.35;
+  }
+
+  .project-desc {
+    font-size: clamp(0.72rem, 2.2vw, 0.82rem);
+    line-height: 1.5;
+  }
+
+  .project-tech {
+    gap: 0.3rem;
+  }
+
+  .tech-badge {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.65rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   .project-links {
-    justify-content: stretch;
+    gap: 0.35rem;
   }
 
   .code-btn,
   .live-btn {
     flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.35rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

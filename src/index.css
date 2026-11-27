@@ -34,13 +34,27 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 html,
 body,
 #root {
-  height: 100%;
-  overflow-x: hidden;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe,
+object {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 body {
@@ -55,7 +69,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
-  overflow-y: scroll;
 }
 
 body::before {
@@ -94,6 +107,7 @@ section {
 .section-shell {
   position: relative;
   isolation: isolate;
+  min-width: 0;
   padding: 0.4rem 0 0.8rem;
 }
 
@@ -139,11 +153,6 @@ section {
 .section-shell--resume::before {
   background: radial-gradient(circle at 18% 20%, rgba(38, 214, 167, 0.1), transparent 46%),
     linear-gradient(180deg, rgba(7, 13, 24, 0.6), rgba(4, 8, 16, 0.2));
-}
-
-.section-shell--about::before {
-  background: radial-gradient(circle at 86% 22%, rgba(124, 92, 255, 0.13), transparent 46%),
-    linear-gradient(180deg, rgba(7, 13, 24, 0.58), rgba(4, 8, 16, 0.2));
 }
 
 .section-shell--contact::before {
@@ -267,12 +276,15 @@ section {
 }
 
 .container {
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 20px;
+  min-width: 0;
 }
 
 .card {
+  min-width: 0;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
   border-radius: 20px;
   padding: 22px;
@@ -438,5 +450,20 @@ textarea:focus-visible {
 
   .resume-viewer__fallback {
     display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

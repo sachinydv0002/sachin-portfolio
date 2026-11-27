@@ -1,125 +1,189 @@
-/* ---------- 🔥 SKILLS HEADER (CENTER + PREMIUM) ---------- */
+.skills-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+}
+
 .skills-header {
-  text-align: center;              /* ✅ center */
-  margin: 40px auto 20px;          /* balanced spacing */
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
   padding: 0;
-  max-width: 90%;
+  text-align: center;
 }
 
-#skills {
-  scroll-margin-top: 90px;
-}
-@media (max-width: 768px) {
-  #skills {
-    scroll-margin-top: 10px;
-  }
-}
-@media (max-width: 1024px) {
-  #skills {
-    scroll-margin-top: 120px;
-  }
-}
-
-/* 🔥 TITLE */
 .skills-header h2 {
-  font-size: clamp(2rem, 3vw, 2.8rem);                 /* bigger */
-  font-weight: 800;
   margin: 0;
-  line-height: 1.2;
-
-  background: linear-gradient(90deg, #8ef6ff, #5ce1ff, #7c5cff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #00ffe0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
 }
 
-/* 🔥 UNDERLINE (center glow line) */
-.underline {
+.skills-header > div {
   width: 80px;
   height: 3px;
+  margin: 0.7rem auto;
+  border-radius: 999px;
   background: linear-gradient(90deg, #5ce1ff, #7c5cff);
-  margin: 10px auto;
-  border-radius: 10px;
-  box-shadow: 0 0 14px rgba(92, 225, 255, 0.5);
+  box-shadow: 0 0 14px rgba(92, 225, 255, 0.35);
 }
 
-/* 🔥 SUBTITLE */
 .skills-header p {
-  color: rgba(232, 240, 255, 0.72);
-  font-size: 0.95rem;
   margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
-/* ---------- Orb area: narrower margins and reduced height ---------- */
 .skills-stage {
-  position: relative;
-  width: 94%;              /* slightly wider so less left/right margin */
-  max-width: 1200px;
-  height: 360px;           /* reduced height (change this number to your exact preference) */
-  margin: 20px auto;       /* small vertical gap only */
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.02), 0 20px 60px rgba(0, 0, 0, 0.22);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  margin: 1.4rem auto 2.5rem;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
   border: 1px solid rgba(148, 197, 255, 0.12);
-  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 27, 38, 0.95), rgba(7, 13, 24, 0.98));
+  box-shadow: inset 0 0 40px rgba(0, 255, 255, 0.04), var(--shadow);
 }
 
-/* Shrink the orbs themselves (logo + text) without touching skill-table */
 .skill-circle {
-  position: absolute;
-  width: 68px;             /* smaller orb */
-  height: 68px;            /* smaller orb */
-  border-radius: 50%;
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background: linear-gradient(180deg, rgba(92, 225, 255, 0.12), rgba(124, 92, 255, 0.08));
-  border: 1px solid rgba(92, 225, 255, 0.18);
-  backdrop-filter: blur(10px);
-  cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 104px;
+  padding: 0.75rem 0.45rem;
+  border: 1px solid rgba(0, 255, 255, 0.18);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(92, 225, 255, 0.08), rgba(124, 92, 255, 0.06));
+  backdrop-filter: blur(8px);
+  cursor: default;
 }
 
-.skill-circle img {
-  width: 28px;             /* smaller icon */
-  height: 28px;
-  margin-bottom: 2px;      /* very small gap */
-  filter: drop-shadow(0 0 8px rgba(92, 225, 255, 0.36)) brightness(1.1);
+.skill-icon {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.3));
 }
 
-.skill-circle span {
-  font-size: 10px;         /* smaller label */
-  color: rgba(223, 247, 255, 0.92);
-  line-height: 1;
-  margin: 0;
-  padding: 0;
+.skill-name {
+  max-width: 100%;
+  color: rgba(220, 247, 255, 0.94);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-/* ---------- Ensure bottom skill boxes are unchanged ---------- */
-/* Keep your existing styles for .skills-table, .skills-row, .skill-box */
-/* (if you previously had them, they remain valid and won't be impacted) */
-
-/* Example: if needed, re-declare to ensure no inherited changes */
 .skills-table {
-  margin-top: 50px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .skills-row {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  flex-wrap: wrap;
+  display: contents;
 }
 
 .skill-box {
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-  border: 1px solid rgba(148, 197, 255, 0.12);
+  width: 100%;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid rgba(0, 255, 255, 0.12);
   border-radius: 16px;
-  padding: 18px 22px;
-  width: 300px;
+  background: linear-gradient(145deg, rgba(8, 8, 8, 0.7), rgba(15, 15, 15, 0.72));
   text-align: left;
+}
+
+.skill-box h3 {
+  margin: 0 0 0.65rem;
+  color: #00ffe0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.skill-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.skill-box li {
+  margin-bottom: 0.35rem;
+  color: #b0b0b0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .skills-stage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .skills-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-container {
+    padding: 2rem 1rem;
+  }
+
+  .skills-header {
+    margin-bottom: 1rem;
+  }
+
+  .skills-header p {
+    font-size: 0.9rem;
+  }
+
+  .skills-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 1rem auto 1.5rem;
+    padding: 0.65rem;
+    border-radius: 18px;
+  }
+
+  .skill-circle {
+    min-height: 88px;
+    padding: 0.55rem 0.35rem;
+    border-radius: 13px;
+  }
+
+  .skill-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .skill-name {
+    font-size: 0.78rem;
+  }
+
+  .skills-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.2rem;
+  }
+
+  .skill-box {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .skill-box h3 {
+    font-size: 0.9rem;
+  }
+
+  .skill-box li {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
 }

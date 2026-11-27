@@ -23,7 +23,7 @@ export default function Navbar() {
   const linksRef = useRef(null);
 
   const checkOverflow = () => {
-    if (window.innerWidth < 768) {
+    if (window.innerWidth <= 768) {
       setShowButton(true);
       return;
     }
@@ -36,8 +36,12 @@ export default function Navbar() {
 
   useEffect(() => {
     checkOverflow();
-    window.addEventListener("resize", checkOverflow);
-    return () => window.removeEventListener("resize", checkOverflow);
+    const handleResize = () => {
+      checkOverflow();
+      if (window.innerWidth > 768) setIsOpen(false);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
@@ -59,9 +63,25 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const handleClick = (id) => {
     setActive(id);
     setIsOpen(false);
+    document.body.style.overflow = "";
 
     const el = document.querySelector(id);
 
@@ -109,7 +129,14 @@ export default function Navbar() {
         </div>
 
         {showButton && (
-          <button className="mobile-btn" onClick={() => setIsOpen(!isOpen)} aria-label="Open menu">
+          <button
+            type="button"
+            className="mobile-btn"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+          >
             {isOpen ? "✕" : "☰"}
           </button>
         )}
@@ -122,6 +149,10 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             className="mobile-menu"
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
           >
             <button onClick={() => setIsOpen(false)} className="mobile-menu__close" aria-label="Close menu">
               ✕

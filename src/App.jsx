@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { ChevronUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 
@@ -10,7 +10,6 @@ import Gallery from './pages/Gallery'
 import SkillNetwork from './pages/Skills'
 import Certificates from './pages/Certificates'
 import Resume from './pages/Resume'
-import About from './pages/About'
 import Contact from './pages/Contact'
 
 const SITE_TITLE = 'Sachin Kumar | Data Analyst & Full Stack Developer'
@@ -74,87 +73,86 @@ export default function App() {
   }, [])
 
   return (
-    <div className="app">
-      <div className="scroll-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress / 100})` }} />
-      </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <div className="scroll-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${progress / 100})` }} />
+        </div>
 
-      <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+        <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
-      <main className="app-main">
-        <Home />
-        <div className="section-shell section-shell--projects">
-          <Projects />
-        </div>
-        <div className="section-shell section-shell--experience">
-          <Experience />
-        </div>
-        <div className="section-shell section-shell--gallery">
-          <Gallery />
-        </div>
-        <div className="section-shell section-shell--skills">
-          <SkillNetwork />
-        </div>
-        <div className="section-shell section-shell--certificates">
-          <Certificates />
-        </div>
-        <div className="section-shell section-shell--resume">
-          <Resume />
-        </div>
-        <div className="section-shell section-shell--about">
-          <About />
-        </div>
-        <div className="section-shell section-shell--contact">
-          <Contact />
-        </div>
-      </main>
+        <main className="app-main">
+          <Home />
+          <div className="section-shell section-shell--projects">
+            <Projects />
+          </div>
+          <div className="section-shell section-shell--experience">
+            <Experience />
+          </div>
+          <div className="section-shell section-shell--gallery">
+            <Gallery />
+          </div>
+          <div className="section-shell section-shell--skills">
+            <SkillNetwork />
+          </div>
+          <div className="section-shell section-shell--certificates">
+            <Certificates />
+          </div>
+          <div className="section-shell section-shell--resume">
+            <Resume />
+          </div>
+          <div className="section-shell section-shell--contact">
+            <Contact />
+          </div>
+        </main>
 
-      <footer className="footer">
-        <div className="footer-copy">© {new Date().getFullYear()} Sachin Kumar</div>
-        <div className="footer-links">
-          <a href="/Sachin-Resume.pdf" download>Resume</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </footer>
+        <footer className="footer">
+          <div className="footer-copy">© {new Date().getFullYear()} Sachin Kumar</div>
+          <div className="footer-links">
+            <a href="/Sachin-Resume.pdf" download>Resume</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </footer>
 
-      <AnimatePresence>
-        {loading && (
-          <motion.div
-            className="app-loading"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-          >
+        <AnimatePresence>
+          {loading && (
             <motion.div
-              className="app-loading__logo"
-              initial={{ scale: 0.85, opacity: 0.6 }}
-              animate={{ scale: [0.95, 1.05, 0.95], opacity: 1 }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="app-loading"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35 }}
             >
-              SK
+              <motion.div
+                className="app-loading__logo"
+                initial={{ scale: 0.85, opacity: 0.6 }}
+                animate={{ scale: [0.95, 1.05, 0.95], opacity: 1 }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                SK
+              </motion.div>
+              <div className="app-loading__text">Loading portfolio</div>
             </motion.div>
-            <div className="app-loading__text">Loading portfolio</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
 
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            type="button"
-            className="scroll-top-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            initial={{ opacity: 0, y: 14, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.9 }}
-            transition={{ duration: 0.22 }}
-            aria-label="Scroll to top"
-          >
-            <ChevronUp size={20} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.button
+              type="button"
+              className="scroll-top-btn"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              initial={{ opacity: 0, y: 14, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.9 }}
+              transition={{ duration: 0.22 }}
+              aria-label="Scroll to top"
+            >
+              <ChevronUp size={20} />
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }

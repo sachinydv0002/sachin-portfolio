@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import "../CSS/Home.css"
 
 // Assets
@@ -12,6 +12,7 @@ import instagramLogo from '../../public/insta.png'
 import facebookLogo from '../../public/facebook.png'
 
 export default function Home() {
+  const reduceMotion = useReducedMotion()
 
   const professions = [
     'Data Analyst',
@@ -34,12 +35,12 @@ export default function Home() {
   }, [index])
 
   const quickLinks = [
-    { img: githubLogo, link: 'https://github.com/sachinydv0002/' },
-    { img: linkedinLogo, link: 'https://www.linkedin.com/in/sachinydv0002/' },
-    { img: gmailLogo, link: 'mailto:sachincseiot@gmail.com' },
-    { img: whatsappLogo, link: 'https://wa.me/917549171480' },
-    { img: instagramLogo, link: 'https://www.instagram.com/sachinydv0002_/' },
-    { img: facebookLogo, link: 'https://www.facebook.com/profile.php?id=100054782516915' },
+    { img: githubLogo, link: 'https://github.com/sachinydv0002/', label: 'GitHub' },
+    { img: linkedinLogo, link: 'https://www.linkedin.com/in/sachinydv0002/', label: 'LinkedIn' },
+    { img: gmailLogo, link: 'mailto:sachincseiot@gmail.com', label: 'Email' },
+    { img: whatsappLogo, link: 'https://wa.me/917549171480', label: 'WhatsApp' },
+    { img: instagramLogo, link: 'https://www.instagram.com/sachinydv0002_/', label: 'Instagram' },
+    { img: facebookLogo, link: 'https://www.facebook.com/profile.php?id=100054782516915', label: 'Facebook' },
   ]
 
   return (
@@ -58,14 +59,14 @@ export default function Home() {
           className="photo-container"
         >
           <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+            animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 25, repeat: Infinity, ease: 'linear' }}
             className="photo-ring"
           />
 
           <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
+            animate={reduceMotion ? { y: 0 } : { y: [0, -10, 0] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 4, repeat: Infinity }}
             className="photo-frame"
           >
             <img src={photo} alt="Sachin Kumar" className="profile-photo" />
@@ -134,9 +135,11 @@ export default function Home() {
               key={i}
               href={item.link}
               target="_blank"
-              whileHover={{ scale: 1.2, rotate: 5 }}
+              rel="noreferrer"
+              aria-label={`Open ${item.label}`}
+              whileHover={reduceMotion ? undefined : { scale: 1.2, rotate: 5 }}
             >
-              <img src={item.img} className="quick-link-img" />
+              <img src={item.img} className="quick-link-img" alt="" />
             </motion.a>
           ))}
         </div>

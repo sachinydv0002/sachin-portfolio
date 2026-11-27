@@ -94,11 +94,11 @@ export default function Certificates() {
           style={{
             marginTop: 28,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
             gap: 20,
           }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {CERTS[tab].map((c, idx) => (
               <motion.div
                 key={c.title}
