@@ -139,14 +139,19 @@
 }
 
 .primary-btn {
-  background: linear-gradient(90deg, #67e8f9, #22d3ee);
-  color: #04101b;
+  background: linear-gradient(135deg, rgba(103, 232, 249, 0.98), rgba(96, 165, 250, 0.94));
+  color: #061622;
 }
 
 .secondary-btn {
-  border: 1px solid #22d3ee;
-  color: white;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(126, 209, 255, 0.34);
+  color: #edfaff;
+  background: linear-gradient(135deg, rgba(39, 83, 123, 0.82), rgba(19, 43, 68, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 24px rgba(34, 211, 238, 0.12),
+    0 4px 10px rgba(3, 12, 27, 0.18);
+  text-shadow: 0 1px 10px rgba(34, 211, 238, 0.18);
 }
 
 .profession-tags {
