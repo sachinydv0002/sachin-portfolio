@@ -71,7 +71,7 @@ export default function Contact() {
     { title: 'LinkedIn', img: linkedinLogo, link: 'https://www.linkedin.com/in/sachinydv0002/' },
     { title: 'Email', img: gmailLogo, link: 'mailto:sachincseiot@gmail.com' },
     { title: 'WhatsApp', img: whatsappLogo, link: 'https://wa.me/917549171480' },
-    { title: 'Instagram', img: instagramLogo, link: 'https://www.instagram.com/sachin_yaduvanshi0002/' },
+    { title: 'Instagram', img: instagramLogo, link: 'https://www.instagram.com/sachinydv0002_/' },
     { title: 'Facebook', img: facebookLogo, link: 'https://www.facebook.com/profile.php?id=100054782516915' },
   ];
 

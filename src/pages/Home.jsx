@@ -15,6 +15,7 @@ export default function Home() {
 
   const professions = [
     'Data Analyst',
+    'Software Developer',
     'Full Stack Developer',
     'SQL Developer',
     'Problem Solver',
@@ -37,7 +38,7 @@ export default function Home() {
     { img: linkedinLogo, link: 'https://www.linkedin.com/in/sachinydv0002/' },
     { img: gmailLogo, link: 'mailto:sachincseiot@gmail.com' },
     { img: whatsappLogo, link: 'https://wa.me/917549171480' },
-    { img: instagramLogo, link: 'https://www.instagram.com/sachin_yaduvanshi0002/' },
+    { img: instagramLogo, link: 'https://www.instagram.com/sachinydv0002_/' },
     { img: facebookLogo, link: 'https://www.facebook.com/profile.php?id=100054782516915' },
   ]
 
@@ -79,7 +80,7 @@ export default function Home() {
           className="home-info"
         >
           <h1 className="home-title">
-            Transforming Data into <span className="gradient-text">Scalable Web Solutions</span>
+            Building Intelligent Solutions with <span className="gradient-text">Data & Technology</span>
           </h1>
 
           <h2 className="home-subtitle">

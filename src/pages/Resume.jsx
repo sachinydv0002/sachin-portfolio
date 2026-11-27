@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 
 export default function Resume() {
-  const resumePath = "/Resume-Sachin-Kumar.pdf";
+  const resumePath = "/Sachin-Resume.pdf";
 
   const googleViewerUrl = useMemo(() => {
     if (typeof window === "undefined") return "";
@@ -113,7 +113,7 @@ export default function Resume() {
             <li>
               <strong>B.Tech in Computer Science & Engineering </strong> —
               (Bihar Engineering University), 2024–2027 <br />
-              <span style={{ color: "#aaa" }}>CGPA: 8.3</span>
+              <span style={{ color: "#aaa" }}>CGPA: 8.41</span>
             </li>
             <li style={{ marginTop: 8 }}>
               <strong>Diploma in Electronics Engineering</strong> — (SBTE,
@@ -137,11 +137,13 @@ export default function Resume() {
         >
           <h4 style={{ fontSize: 20, color: "#00b4ff", marginBottom: 12 }}>💼 Projects</h4>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, lineHeight: 1.8 }}>
-            <li>1️⃣ ByteBazaar – Full Stack E-commerce Application (PERN Stack)</li>
-            <li>2️⃣ Mobile Sales Dashboard – Data Analysis using Power BI</li>
-            <li>3️⃣ IPL Data Analysis Dashboard (2008-2025)</li>
-            <li>4️⃣ Flipkart UI Clone (Html+ CSS + JS)</li>
-            <li>5️⃣ Personal Portfolio Website (React)</li>
+            <li>1️⃣ Siva AI – AI-Powered Study Assistant (React + FastAPI + Gemini)</li>
+            <li>2️⃣ DriveX – Full Stack File Management Application (MERN Stack)</li>
+            <li>3️⃣ ByteBazaar – Full Stack E-commerce Application (PERN Stack)</li>
+            <li>4️⃣ Mobile Sales Dashboard – Data Analysis using Power BI</li>
+            <li>5️⃣ IPL Data Analysis Dashboard (2008-2025)</li>
+            <li>6️⃣ Flipkart UI Clone (HTML + CSS + JS)</li>
+            <li>7️⃣ Personal Portfolio Website (React)</li>
           </ul>
         </motion.div>
 
@@ -204,8 +206,8 @@ export default function Resume() {
         >
           {[
             { name: "🏆 LeetCode", link: "https://leetcode.com/u/sachinydv0002/" },
-            { name: "💻 GitHub", link: "https://github.com/sachinyaduvanshi0002/" },
-            { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/sachin-kumar-42756a364" },
+            { name: "💻 GitHub", link: "https://github.com/sachinydv0002/" },
+            { name: "💼 LinkedIn", link: "https://www.linkedin.com/in/sachinydv0002/" },
           ].map((site) => (
             <motion.a
               key={site.name}
@@ -249,7 +251,7 @@ export default function Resume() {
 
         {/* Download Button */}
         <motion.a
-          href="/Resume-Sachin-Kumar.pdf"
+          href="/Sachin-Resume.pdf"
           download
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}

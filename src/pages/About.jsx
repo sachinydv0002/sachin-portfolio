@@ -139,7 +139,7 @@ const AboutMe = () => {
                   <strong>Bihar Engineering University</strong> — Bakhtiyarpur, Patna
                 </p>
                 <p style={{ color: "rgba(255,255,255,0.7)" }}>
-                  3rd Year (Pursuing) | CGPA: 8.3
+                  4th Year (Pursuing) | CGPA: 8.41
                 </p>
                 <p style={{ color: "rgba(255,255,255,0.7)" }}>2024 – 2027</p>
               </div>

@@ -5,12 +5,22 @@ import "../CSS/projects.css";
 
 const PROJECTS = [
   {
-    category: 'ai',
+    category: 'web',
+    title: 'DriveX - Cloud File Management Application',
+    desc: 'A full-stack file management application with secure authentication, file and folder management, sharing, permissions, search, and version control.',
+    ss: '/drivex.png',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Multer'],
+    live: 'https://drivex-orcin.vercel.app/',
+    code: 'https://github.com/sachinydv0002/DriveX'
+  },
+
+  {
+    category: 'web',
     title: '🤖 Siva-AI - Full-Stack AI Assistant',
     desc: 'AI-powered assistant built with React.js, FastAPI, Gemini API, and MongoDB, designed to deliver intelligent conversations and institute-specific AI experiences.',
     ss: '/siva-ai.png',
     tech: ['React.js', 'Python', 'FastAPI', 'Gemini API', 'MongoDB'],
-    live: '#',
+    live: 'https://siva-ai-one.vercel.app/',
     code: 'https://github.com/sachinydv0002/Siva-AI'
   },
   {

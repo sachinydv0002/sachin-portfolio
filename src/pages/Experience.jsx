@@ -5,6 +5,14 @@ import "../CSS/experience.css";
 export default function Experience() {
   const experiences = [
     {
+      role: "Full Stack Software Development Intern",
+      company: "Edulogy Institute",
+      duration: "Oct 2026 - Nov 2026",
+      description:
+        "Worked on full-stack software development projects, gaining hands-on experience in frontend, backend, APIs, and database management.🚀",
+      certificate: "#",
+    },
+    {
       role: "Artificial Intelligence and Generative AI",
       company: "YBI Foundation",
       duration: "April 2026 - May 2026",
@@ -29,7 +37,7 @@ export default function Experience() {
       certificate: "https://drive.google.com/file/d/1fCcmAP8uheyJvLvgSZnTA8jkFGGXK14W/view",
     },
     {
-      role: "Web Design Technologies",
+      role: "Web Design Specialist",
       company: "Polytropic Services Pvt. Ltd",
       duration: "June 2025",
       description:

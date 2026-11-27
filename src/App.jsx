@@ -9,7 +9,6 @@ import Experience from './pages/Experience'
 import Gallery from './pages/Gallery'
 import SkillNetwork from './pages/Skills'
 import Certificates from './pages/Certificates'
-import Blog from './pages/Blog'
 import Resume from './pages/Resume'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -99,9 +98,6 @@ export default function App() {
         <div className="section-shell section-shell--certificates">
           <Certificates />
         </div>
-        <div className="section-shell section-shell--blog">
-          <Blog />
-        </div>
         <div className="section-shell section-shell--resume">
           <Resume />
         </div>
@@ -116,7 +112,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-copy">© {new Date().getFullYear()} Sachin Kumar</div>
         <div className="footer-links">
-          <a href="/resume.pdf" download>Resume</a>
+          <a href="/Sachin-Resume.pdf" download>Resume</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </div>
